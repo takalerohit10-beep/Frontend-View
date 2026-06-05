@@ -1,0 +1,175 @@
+import React, { useState } from 'react';
+import { Link, useNavigate } from 'react-router-dom';
+import { useAuth } from '@/contexts/AuthContext';
+import { toast } from 'sonner';
+import { Activity, Mail, Lock, User, UserPlus } from 'lucide-react';
+import { Button } from '@/components/ui/button';
+import { Input } from '@/components/ui/input';
+import { Label } from '@/components/ui/label';
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
+
+export default function Register() {
+  const [name, setName] = useState('');
+  const [email, setEmail] = useState('');
+  const [password, setPassword] = useState('');
+  const [role, setRole] = useState('');
+  const [loading, setLoading] = useState(false);
+  const { register, user } = useAuth();
+  const navigate = useNavigate();
+
+  React.useEffect(() => {
+    if (user) {
+      const path = user.role === 'Patient' ? '/patient/dashboard' : '/doctor/dashboard';
+      navigate(path);
+    }
+  }, [user, navigate]);
+
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+    
+    if (!role) {
+      toast.error('Please select a role');
+      return;
+    }
+
+    setLoading(true);
+    const result = await register(name, email, password, role);
+    
+    if (result.success) {
+      toast.success('Registration successful!');
+      const path = role === 'Patient' ? '/patient/dashboard' : '/doctor/dashboard';
+      navigate(path);
+    } else {
+      toast.error(result.error);
+    }
+    
+    setLoading(false);
+  };
+
+  return (
+    <div className="min-h-screen flex">
+      <div className="w-full lg:w-1/2 flex items-center justify-center p-8">
+        <div className="w-full max-w-md">
+          <div className="mb-8">
+            <div className="flex items-center gap-2 mb-2">
+              <Activity className="w-8 h-8 text-[#4A7c59]" />
+              <h1 className="text-3xl font-semibold text-[#2D3748]">AI DiaCare</h1>
+            </div>
+            <p className="text-[#718096]">Clinical Decision Support Platform</p>
+          </div>
+
+          <div className="bg-white rounded-2xl shadow-sm border border-[#E2E8F0] p-8">
+            <h2 className="text-2xl font-medium text-[#2D3748] mb-6">Create Account</h2>
+            
+            <form onSubmit={handleSubmit} className="space-y-5">
+              <div className="space-y-2">
+                <Label htmlFor="name" className="text-[#4A5568]">Full Name</Label>
+                <div className="relative">
+                  <User className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-[#718096]" />
+                  <Input
+                    id="name"
+                    type="text"
+                    placeholder="John Doe"
+                    value={name}
+                    onChange={(e) => setName(e.target.value)}
+                    className="pl-10 rounded-lg border-[#E2E8F0] focus:ring-2 focus:ring-[#4A7c59]/20 focus:border-[#4A7c59]"
+                    required
+                    data-testid="register-name-input"
+                  />
+                </div>
+              </div>
+
+              <div className="space-y-2">
+                <Label htmlFor="email" className="text-[#4A5568]">Email</Label>
+                <div className="relative">
+                  <Mail className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-[#718096]" />
+                  <Input
+                    id="email"
+                    type="email"
+                    placeholder="your@email.com"
+                    value={email}
+                    onChange={(e) => setEmail(e.target.value)}
+                    className="pl-10 rounded-lg border-[#E2E8F0] focus:ring-2 focus:ring-[#4A7c59]/20 focus:border-[#4A7c59]"
+                    required
+                    data-testid="register-email-input"
+                  />
+                </div>
+              </div>
+
+              <div className="space-y-2">
+                <Label htmlFor="password" className="text-[#4A5568]">Password</Label>
+                <div className="relative">
+                  <Lock className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-[#718096]" />
+                  <Input
+                    id="password"
+                    type="password"
+                    placeholder="••••••••"
+                    value={password}
+                    onChange={(e) => setPassword(e.target.value)}
+                    className="pl-10 rounded-lg border-[#E2E8F0] focus:ring-2 focus:ring-[#4A7c59]/20 focus:border-[#4A7c59]"
+                    required
+                    data-testid="register-password-input"
+                  />
+                </div>
+              </div>
+
+              <div className="space-y-2">
+                <Label htmlFor="role" className="text-[#4A5568]">I am a</Label>
+                <Select value={role} onValueChange={setRole} required>
+                  <SelectTrigger className="rounded-lg border-[#E2E8F0] focus:ring-2 focus:ring-[#4A7c59]/20" data-testid="register-role-select">
+                    <SelectValue placeholder="Select your role" />
+                  </SelectTrigger>
+                  <SelectContent>
+                    <SelectItem value="Patient" data-testid="register-role-patient">Patient</SelectItem>
+                    <SelectItem value="Doctor" data-testid="register-role-doctor">Doctor</SelectItem>
+                  </SelectContent>
+                </Select>
+              </div>
+
+              <Button
+                type="submit"
+                disabled={loading}
+                className="w-full bg-[#4A7c59] hover:bg-[#3a6246] text-white rounded-xl py-6 transition-all duration-200 hover:-translate-y-[1px] shadow-md"
+                data-testid="register-submit-button"
+              >
+                {loading ? (
+                  <span className="flex items-center gap-2">
+                    <div className="w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin"></div>
+                    Creating account...
+                  </span>
+                ) : (
+                  <span className="flex items-center gap-2">
+                    <UserPlus className="w-4 h-4" />
+                    Create Account
+                  </span>
+                )}
+              </Button>
+            </form>
+
+            <p className="mt-6 text-center text-[#718096]">
+              Already have an account?{' '}
+              <Link to="/login" className="text-[#4A7c59] hover:text-[#3a6246] font-medium" data-testid="register-login-link">
+                Sign in
+              </Link>
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <div className="hidden lg:block lg:w-1/2 bg-gradient-to-br from-[#E27D60] to-[#c8674d] relative overflow-hidden">
+        <div className="absolute inset-0 opacity-10" style={{
+          backgroundImage: 'url(https://images.pexels.com/photos/5506215/pexels-photo-5506215.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940)',
+          backgroundSize: 'cover',
+          backgroundPosition: 'center'
+        }}></div>
+        <div className="relative h-full flex flex-col items-center justify-center text-white p-12">
+          <Activity className="w-24 h-24 mb-8" />
+          <h2 className="text-4xl font-semibold mb-4 text-center">Join AI DiaCare</h2>
+          <p className="text-lg text-center text-white/90 max-w-md">
+            Get personalized diabetes management insights powered by AI technology
+          </p>
+        </div>
+      </div>
+    </div>
+  );
+}

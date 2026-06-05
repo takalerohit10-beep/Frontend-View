@@ -1,0 +1,192 @@
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&family=Work+Sans:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap');
+@import "tailwindcss";
+@import "tw-animate-css";
+@plugin "@tailwindcss/typography";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --color-background: hsl(var(--background));
+  --color-foreground: hsl(var(--foreground));
+  --color-border: hsl(var(--border));
+  --color-input: hsl(var(--input));
+  --color-ring: hsl(var(--ring));
+
+  --color-card: hsl(var(--card));
+  --color-card-foreground: hsl(var(--card-foreground));
+
+  --color-popover: hsl(var(--popover));
+  --color-popover-foreground: hsl(var(--popover-foreground));
+
+  --color-primary: hsl(var(--primary));
+  --color-primary-foreground: hsl(var(--primary-foreground));
+
+  --color-secondary: hsl(var(--secondary));
+  --color-secondary-foreground: hsl(var(--secondary-foreground));
+
+  --color-muted: hsl(var(--muted));
+  --color-muted-foreground: hsl(var(--muted-foreground));
+
+  --color-accent: hsl(var(--accent));
+  --color-accent-foreground: hsl(var(--accent-foreground));
+
+  --color-destructive: hsl(var(--destructive));
+  --color-destructive-foreground: hsl(var(--destructive-foreground));
+
+  --color-chart-1: hsl(var(--chart-1));
+  --color-chart-2: hsl(var(--chart-2));
+  --color-chart-3: hsl(var(--chart-3));
+  --color-chart-4: hsl(var(--chart-4));
+  --color-chart-5: hsl(var(--chart-5));
+
+  --color-sidebar: hsl(var(--sidebar));
+  --color-sidebar-foreground: hsl(var(--sidebar-foreground));
+  --color-sidebar-border: hsl(var(--sidebar-border));
+  --color-sidebar-primary: hsl(var(--sidebar-primary));
+  --color-sidebar-primary-foreground: hsl(var(--sidebar-primary-foreground));
+  --color-sidebar-accent: hsl(var(--sidebar-accent));
+  --color-sidebar-accent-foreground: hsl(var(--sidebar-accent-foreground));
+
+  --font-sans: var(--app-font-sans);
+  --font-serif: var(--app-font-serif);
+  --font-mono: var(--app-font-mono);
+
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+}
+
+/* AI DiaCare — Organic & Earthy Light Theme */
+:root {
+  --button-outline: rgba(0,0,0, .10);
+  --badge-outline: rgba(0,0,0, .05);
+  --opaque-button-border-intensity: -8;
+  --elevate-1: rgba(0,0,0, .03);
+  --elevate-2: rgba(0,0,0, .08);
+
+  /* Background: warm off-white #F9F8F6 */
+  --background: 36 8% 98%;
+  /* Foreground: dark slate #2D3748 */
+  --foreground: 216 13% 24%;
+
+  /* Border: soft gray #E2E8F0 */
+  --border: 210 20% 90%;
+  --input: 210 20% 90%;
+
+  /* Card: pure white */
+  --card: 0 0% 100%;
+  --card-foreground: 216 13% 24%;
+  --card-border: 210 20% 90%;
+
+  /* Sidebar: warm white */
+  --sidebar: 36 8% 97%;
+  --sidebar-foreground: 216 13% 24%;
+  --sidebar-border: 210 20% 90%;
+  --sidebar-primary: 150 24% 39%;
+  --sidebar-primary-foreground: 0 0% 100%;
+  --sidebar-accent: 36 30% 94%;
+  --sidebar-accent-foreground: 216 13% 24%;
+  --sidebar-ring: 150 24% 39%;
+
+  /* Popover */
+  --popover: 0 0% 100%;
+  --popover-foreground: 216 13% 24%;
+  --popover-border: 210 20% 90%;
+
+  /* Primary: forest green #4A7c59 */
+  --primary: 150 24% 39%;
+  --primary-foreground: 0 0% 100%;
+
+  /* Secondary: slate gray #4A5568 */
+  --secondary: 216 13% 35%;
+  --secondary-foreground: 0 0% 100%;
+
+  /* Muted: light gray */
+  --muted: 214 13% 92%;
+  --muted-foreground: 214 13% 48%;
+
+  /* Accent: terracotta #E27D60 */
+  --accent: 11 65% 63%;
+  --accent-foreground: 0 0% 100%;
+
+  /* Destructive: red-orange */
+  --destructive: 8 74% 55%;
+  --destructive-foreground: 0 0% 100%;
+
+  /* Ring */
+  --ring: 150 24% 39%;
+
+  /* Charts: brand + status palette */
+  --chart-1: 150 24% 39%;   /* forest green */
+  --chart-2: 11 65% 63%;    /* terracotta */
+  --chart-3: 185 35% 65%;   /* teal info */
+  --chart-4: 31 65% 73%;    /* warning amber */
+  --chart-5: 8 74% 55%;     /* error red */
+
+  /* Typography */
+  --app-font-sans: 'Work Sans', sans-serif;
+  --app-font-serif: 'Outfit', sans-serif;
+  --app-font-mono: 'JetBrains Mono', monospace;
+
+  /* Radius: rounded-2xl feel */
+  --radius: 1rem;
+
+  /* Shadows: clean ambient */
+  --shadow-sm: 0 1px 3px 0 rgba(45,55,72, 0.08), 0 1px 2px -1px rgba(45,55,72, 0.06);
+  --shadow: 0 4px 6px -1px rgba(45,55,72, 0.07), 0 2px 4px -2px rgba(45,55,72, 0.05);
+  --shadow-md: 0 10px 15px -3px rgba(45,55,72, 0.08), 0 4px 6px -4px rgba(45,55,72, 0.05);
+  --shadow-lg: 0 20px 25px -5px rgba(45,55,72, 0.08), 0 8px 10px -6px rgba(45,55,72, 0.04);
+
+  /* Border computed */
+  --primary-border: hsl(var(--primary));
+  --primary-border: hsl(from hsl(var(--primary)) h s calc(l + var(--opaque-button-border-intensity)) / alpha);
+  --secondary-border: hsl(var(--secondary));
+  --sidebar-primary-border: hsl(var(--sidebar-primary));
+  --sidebar-accent-border: hsl(var(--sidebar-accent));
+  --muted-border: hsl(var(--muted));
+  --accent-border: hsl(var(--accent));
+  --destructive-border: hsl(var(--destructive));
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-family: 'Work Sans', sans-serif;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Outfit', sans-serif;
+  }
+
+  code, pre, kbd {
+    font-family: 'JetBrains Mono', monospace;
+  }
+}
+
+/* Risk badge colors */
+.risk-low    { @apply bg-green-100 text-green-700; }
+.risk-medium { @apply bg-amber-100 text-amber-700; }
+.risk-high   { @apply bg-orange-100 text-orange-700; }
+.risk-critical { @apply bg-red-100 text-red-700; }
+
+/* Entrance animation utilities */
+@keyframes fade-up {
+  from { opacity: 0; transform: translateY(16px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.animate-fade-up {
+  animation: fade-up 0.4s ease both;
+}
+
+.stagger-1 { animation-delay: 0.05s; }
+.stagger-2 { animation-delay: 0.10s; }
+.stagger-3 { animation-delay: 0.15s; }
+.stagger-4 { animation-delay: 0.20s; }
+.stagger-5 { animation-delay: 0.25s; }
+.stagger-6 { animation-delay: 0.30s; }

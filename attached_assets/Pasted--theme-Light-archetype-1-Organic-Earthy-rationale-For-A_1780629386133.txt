@@ -1,0 +1,94 @@
+{
+  "theme": "Light",
+  "archetype": "1 (Organic & Earthy)",
+  "rationale": "For AI DiaCare, a clinical decision-support platform, we must build trust without creating a cold, sterile environment. The 'Organic & Earthy' archetype uses warm neutrals and grounded greens/terracottas to reduce patient anxiety while maintaining professional clarity for doctors.",
+  "colors": {
+    "background": {
+      "default": "#F9F8F6",
+      "card": "#FFFFFF",
+      "alt": "#F2EFEB"
+    },
+    "text": {
+      "primary": "#2D3748",
+      "secondary": "#4A5568",
+      "muted": "#718096"
+    },
+    "brand": {
+      "primary": "#4A7c59",
+      "primary_hover": "#3a6246",
+      "accent": "#E27D60",
+      "accent_hover": "#c8674d"
+    },
+    "status": {
+      "success": "#4A7c59",
+      "warning": "#E8A87C",
+      "error": "#E27D60",
+      "info": "#85CDCB",
+      "risk_low": "#4A7c59",
+      "risk_medium": "#E8A87C",
+      "risk_high": "#E27D60",
+      "risk_critical": "#C34A36"
+    },
+    "border": "#E2E8F0"
+  },
+  "typography": {
+    "fonts": {
+      "heading": "'Outfit', sans-serif",
+      "body": "'Work Sans', sans-serif",
+      "mono": "'JetBrains Mono', monospace"
+    },
+    "scale": {
+      "h1": "text-4xl sm:text-5xl tracking-tight font-semibold",
+      "h2": "text-2xl sm:text-3xl tracking-tight font-medium",
+      "h3": "text-xl sm:text-2xl font-medium",
+      "h4": "text-lg sm:text-xl font-medium",
+      "body": "text-base leading-relaxed",
+      "small": "text-sm uppercase tracking-wider font-medium"
+    }
+  },
+  "layout_and_spacing": {
+    "grid_system": "MODE B: THE CONTROL ROOM GRID (Dense, Data Correlation). Base Grid: grid-cols-1 md:grid-cols-3 lg:grid-cols-4. Gap Strategy: Tight (gap-4 or gap-6).",
+    "spacing_scale": "Use generous padding inside containers. Cards must have p-6 or p-8.",
+    "alignment": "Left-align dense content and forms. Center-align empty states.",
+    "border_radius": "rounded-2xl for main cards, rounded-xl for inner elements (Nested radii rule)."
+  },
+  "surface_strategies": {
+    "cards": "Neumorphic 'Clay & Crisp'. Soft ambient shadow (shadow-sm) + sharp 1px border (border-border/40). Solid white background.",
+    "header": "Solid background with hard bottom border (border-b border-border/40), not glassmorphism, to maintain clinical legibility."
+  },
+  "components": {
+    "buttons": "Rounded-xl, distinct hover states with subtle lift (-translate-y-[1px]) and shadow-md.",
+    "inputs": "Shadcn components heavily customized: rounded-lg, focus:ring-2 focus:ring-brand-primary/20, border-border.",
+    "charts": "Recharts. Use brand and status colors. Hide grid lines except horizontal ones. Smooth curves for trend lines (monotone).",
+    "badges": "Pill-shaped (rounded-full), soft background (color/10) with solid text (color)."
+  },
+  "motion": {
+    "hover": "Transition transform 0.2s ease, opacity 0.2s ease. Always explicitly set text color on hover.",
+    "entrance": "Staggered fade-up for dashboard widgets."
+  },
+  "icons": {
+    "library": "lucide-react",
+    "style": "Clean, consistent stroke width (1.5px or 2px depending on size)."
+  },
+  "images_and_media": {
+    "avatar_doctor": "https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjAzMzN8MHwxfHNlYXJjaHwxfHxkb2N0b3IlMjBwb3J0cmFpdCUyMHByb2Zlc3Npb25hbHxlbnwwfHx8fDE3ODA1ODQwNDl8MA&ixlib=rb-4.1.0&q=85",
+    "avatar_patient": "https://images.unsplash.com/photo-1484863137850-59afcfe05386?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NDQ2NDN8MHwxfHNlYXJjaHwxfHxwYXRpZW50JTIwc21pbGluZyUyMHBvcnRyYWl0fGVufDB8fHx8MTc4MDU4NDA1MHww&ixlib=rb-4.1.0&q=85",
+    "eye_scan_sample": "https://images.unsplash.com/photo-1622806594532-6c0cd8a8437a?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjAzMjh8MHwxfHNlYXJjaHwyfHxyZXRpbmFsJTIwZnVuZHVzJTIwZXllJTIwc2NhbnxlbnwwfHx8fDE3ODA1ODQwNTZ8MA&ixlib=rb-4.1.0&q=85",
+    "texture_bg": "https://images.pexels.com/photos/5506215/pexels-photo-5506215.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940"
+  },
+  "accessibility": {
+    "contrast": "Ensure all text meets 4.5:1 minimum ratio.",
+    "testing": "All interactive elements MUST include a data-testid attribute in kebab-case (e.g., data-testid='login-submit-button')."
+  },
+  "instructions_to_main_agent": [
+    "Use .js files ONLY. Do not use TypeScript (.tsx).",
+    "Set up the foundational folder structure using /src/components, /src/pages, /src/hooks, /src/utils.",
+    "Implement routing setup using react-router-dom with role-based routing layout.",
+    "Build the main Patient Dashboard component mapping to the design guidelines.",
+    "Patient dashboard must feature the Complication Risk Score gauge at the top left as the north-star metric.",
+    "Mock data must be implemented for trend charts and risk gauge.",
+    "Use Recharts library for data visualizations.",
+    "Optimize code structure for > 75 Lighthouse performance score (e.g. lazy loading routes).",
+    "Integrate standard Shadcn UI components but heavily customize layout as outlined above."
+  ]
+}

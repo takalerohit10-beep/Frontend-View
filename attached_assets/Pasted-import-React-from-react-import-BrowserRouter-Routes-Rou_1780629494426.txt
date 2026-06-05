@@ -1,0 +1,104 @@
+import React from 'react';
+import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
+import { Toaster } from 'sonner';
+import { AuthProvider } from '@/contexts/AuthContext';
+import { ProtectedRoute } from '@/components/ProtectedRoute';
+import Login from '@/pages/Login';
+import Register from '@/pages/Register';
+import PatientDashboard from '@/pages/patient/PatientDashboard';
+import HealthDataForm from '@/pages/patient/HealthDataForm';
+import InsulinPredictor from '@/pages/patient/InsulinPredictor';
+import ImageAnalysis from '@/pages/patient/ImageAnalysis';
+import LifestyleRecommendations from '@/pages/patient/LifestyleRecommendations';
+import DoctorDashboard from '@/pages/doctor/DoctorDashboard';
+import PatientReview from '@/pages/doctor/PatientReview';
+import Messages from '@/pages/Messages';
+import '@/index.css';
+
+function App() {
+  return (
+    <AuthProvider>
+      <BrowserRouter>
+        <Routes>
+          <Route path="/login" element={<Login />} />
+          <Route path="/register" element={<Register />} />
+          
+          {/* Patient Routes */}
+          <Route
+            path="/patient/dashboard"
+            element={
+              <ProtectedRoute role="Patient">
+                <PatientDashboard />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/patient/health-data"
+            element={
+              <ProtectedRoute role="Patient">
+                <HealthDataForm />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/patient/insulin-predictor"
+            element={
+              <ProtectedRoute role="Patient">
+                <InsulinPredictor />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/patient/image-analysis"
+            element={
+              <ProtectedRoute role="Patient">
+                <ImageAnalysis />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/patient/lifestyle"
+            element={
+              <ProtectedRoute role="Patient">
+                <LifestyleRecommendations />
+              </ProtectedRoute>
+            }
+          />
+          
+          {/* Doctor Routes */}
+          <Route
+            path="/doctor/dashboard"
+            element={
+              <ProtectedRoute role="Doctor">
+                <DoctorDashboard />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/doctor/patient/:patientId"
+            element={
+              <ProtectedRoute role="Doctor">
+                <PatientReview />
+              </ProtectedRoute>
+            }
+          />
+          
+          {/* Shared Routes */}
+          <Route
+            path="/messages"
+            element={
+              <ProtectedRoute>
+                <Messages />
+              </ProtectedRoute>
+            }
+          />
+          
+          <Route path="/" element={<Navigate to="/login" replace />} />
+        </Routes>
+        <Toaster position="top-right" richColors />
+      </BrowserRouter>
+    </AuthProvider>
+  );
+}
+
+export default App;
